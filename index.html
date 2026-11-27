@@ -678,8 +678,7 @@ const T=(m,f)=>G()==='g'?f:m;
 function stKey(){return 'td_st_'+(L?L.k+L.i:'x')}
 function loadST(){ST=LS.g(stKey(),null)||{name:'',lv:{},sat:0,sent:0};}
 function saveST(){LS.s(stKey(),ST)}
-function placeBg(){const t=$('.top'),b=$('.pgBg');if(t&&b)b.style.top=(t.offsetTop+t.offsetHeight)+'px'}
-window.addEventListener('resize',placeBg);
+function placeBg(){const t=$('.top'),b=$('.pgBg'),d=$('#demoBar');if(t&&b&&!b._set){b.style.top=((d&&d.offsetHeight)||0)+t.offsetHeight+'px';b._set=1}}
 function show(id){document.body.classList.toggle('hasBg',id==='home'||id==='act');placeBg();$$('.scr').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));window.scrollTo(0,0);const f=R[id];f&&f()}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){sfx('tap');show(g.dataset.go)}});
 const R={};
